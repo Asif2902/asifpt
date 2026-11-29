@@ -18,7 +18,7 @@ export function ProjectLinks({
         </a>
       ))}
       {github ? (
-        <a className={tone} href={github.href}>
+        <a className={live?.length ? tone : `${tone} primary`} href={github.href}>
           {github.label}
         </a>
       ) : null}

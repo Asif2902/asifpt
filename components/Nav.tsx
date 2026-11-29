@@ -1,18 +1,16 @@
 const links = [
-  ["#achswap", "AchSwap"],
-  ["#wardgate", "WardGate"],
-  ["#fairbatch", "FairBatch"],
-  ["#other", "Other work"],
-  ["#expertise", "Expertise"],
-  ["#recognition", "Recognition"],
-  ["#about", "About"],
+  ["/#work", "Work"],
+  ["/projects/achswap", "AchSwap"],
+  ["/work", "All work"],
+  ["/#about", "About"],
 ];
 
 export function Nav() {
   return (
     <header className="nav">
-      <a className="brand" href="#top">
-        ASIF IQBAL
+      <a className="brand" href="/">
+        <span>Asif Iqbal</span>
+        <small>0xasif</small>
       </a>
       <label className="nav-toggle">
         Menu
@@ -24,7 +22,7 @@ export function Nav() {
             {label}
           </a>
         ))}
-        <a className="solid" href="#contact">
+        <a className="solid" href="/#contact">
           Contact
         </a>
       </nav>

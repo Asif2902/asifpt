@@ -1,212 +1,254 @@
-import { AchSwapSection } from "@/components/AchSwapSection";
-import { FairBatchSection } from "@/components/FairBatchSection";
-import { OtherWork } from "@/components/OtherWork";
-import { WardGateSection } from "@/components/WardGateSection";
+import { ProjectLinks } from "@/components/ProjectLinks";
+import { otherWork, products } from "@/lib/projects";
 
 export default function HomePage() {
+  const adev = products.find((project) => project.id === "a-dev-studio");
+  const agent = products.find((project) => project.id === "ach-agent");
+
   return (
-    <main id="top">
-      <section className="wrap hero">
-        <div>
-          <p className="kicker">Founder &amp; Principal Engineer</p>
-          <h1>I design and build protocols that move money.</h1>
+    <>
+      <section className="hero">
+        <div className="hero-copy rise">
+          <p className="eyebrow">Founder · Product architect · Principal engineer</p>
+          <h1>
+            I design the system, then I <em>build</em> it.
+          </h1>
           <p className="lede">
-            I am an independent protocol engineer. I take systems from the first architecture through the smart contracts, routing code, APIs, and deployment. I write the core, and I keep it running.
+            AchSwap is the flagship: a live DEX aggregator and liquidity system on Arc Mainnet. I founded it, and I am the principal engineer.
           </p>
           <div className="cta">
-            <a className="btn primary" href="#work">
-              Explore my work
+            <a className="btn primary" href="/projects/achswap">
+              AchSwap case study
             </a>
-            <a className="btn" href="https://github.com/Asif2902">
+            <a className="btn" href="https://trade.achswap.app/">
+              Open the app
+            </a>
+          </div>
+          <dl className="hero-facts">
+            <div>
+              <dt>Flagship</dt>
+              <dd>AchSwap on Arc</dd>
+            </div>
+            <div>
+              <dt>Chain</dt>
+              <dd>Mainnet · 5042</dd>
+            </div>
+            <div>
+              <dt>Building since</dt>
+              <dd>November 2025</dd>
+            </div>
+          </dl>
+        </div>
+        <a className="rise d2" href="/projects/achswap" aria-label="Open the AchSwap case study">
+          <figure className="shot">
+            <div className="shot-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>trade.achswap.app</span>
+            </div>
+            <img
+              src="/assets/achswap-swap.jpg"
+              alt="AchSwap quoting 100 USDC to 91.332269 EURC on Arc, with gasless available above the stated minimums"
+              width={1440}
+              height={900}
+            />
+          </figure>
+        </a>
+      </section>
+
+      <section className="wide stage" id="work">
+        <div className="stage-head">
+          <p className="eyebrow">01 — Flagship</p>
+          <p className="meta">Circle Alliance Directory · not an endorsement</p>
+        </div>
+        <img className="lockup" src="/assets/achswap-lockup-white.svg" alt="AchSwap" />
+        <h2>The system behind the trade.</h2>
+        <p className="lede">
+          AchSwap prices liquidity across Arc, compares that result with KyberSwap and LI.FI, and settles in one transaction. Users keep custody. A server never holds their keys.
+        </p>
+        <div className="caps">
+          <article>
+            <p className="where">Search</p>
+            <h3>In-memory book</h3>
+            <p>Pools stay indexed off chain and are priced with each pool’s own integer math.</p>
+          </article>
+          <article>
+            <p className="where">Settle</p>
+            <h3>One executor</h3>
+            <p>AchRouteExecutorV2 runs the route, takes one fee, and enforces the minimum.</p>
+          </article>
+          <article>
+            <p className="where">Integrate</p>
+            <h3>API and gasless</h3>
+            <p>Other apps can request a quote. A relayer can pay the USDC gas.</p>
+          </article>
+          <article>
+            <p className="where">Agents</p>
+            <h3>Remote MCP</h3>
+            <p>An assistant can prepare a trade. The permission is what the wallet signed.</p>
+          </article>
+        </div>
+        <div className="cta">
+          <a className="btn primary" href="/projects/achswap">
+            Read the case study
+          </a>
+          <a className="btn" href="https://docs.achswap.app/">
+            Documentation
+          </a>
+          <a className="btn" href="https://github.com/achswap">
+            GitHub organization
+          </a>
+        </div>
+      </section>
+
+      <section className="wide duo" aria-label="Other selected work">
+        <a className="feature ward" href="/projects/wardgate">
+          <img
+            src="/assets/wardgate-lab.jpg"
+            alt="WardGate Agent Lab on QDay Aevum, with vault policy and the x402 firewall testbed"
+            width={1440}
+            height={900}
+          />
+          <div>
+            <p className="num">02 — Agent payments</p>
+            <h2>WardGate</h2>
+            <p>
+              A non-custodial payment firewall for AI agents. Each user gets an isolated vault. The live system is on the QDay Aevum testnet.
+            </p>
+            <span className="go">Case study</span>
+          </div>
+        </a>
+        <a className="feature fair reverse" href="/projects/fairbatch">
+          <img
+            src="/assets/fairbatch-pro.jpg"
+            alt="FairBatch Pro terminal on Ethereum Sepolia, batch 691 ready to settle"
+            width={1440}
+            height={900}
+          />
+          <div>
+            <p className="num">03 — Market mechanism</p>
+            <h2>FairBatch</h2>
+            <p>
+              Orders in a round clear at one price. The demo is a Fe contract and a React terminal on Ethereum Sepolia.
+            </p>
+            <span className="go">Case study</span>
+          </div>
+        </a>
+      </section>
+
+      <section className="wide products" id="products" aria-label="Products">
+        <div className="stage-head">
+          <p className="eyebrow">Products</p>
+          <p className="meta">Shipped software</p>
+        </div>
+        <div className="product-grid">
+          <article className="product adev">
+            <p className="num">{adev?.name}</p>
+            <h2>A desktop IDE on Android.</h2>
+            <p>
+              Monaco, multi-session terminals, and the toolchain on the phone: Node, npm, Python, and Git. Kotlin runs the runtime. C++ provides the PTY.
+            </p>
+            <ul className="spec">
+              <li>Editor and terminals in the app</li>
+              <li>On-device Node, npm, Python, Git</li>
+              <li>Public source is MobileIDE</li>
+            </ul>
+            <ProjectLinks live={adev?.live} github={adev?.github} />
+          </article>
+          <article className="product agent">
+            <p className="num">{agent?.name}</p>
+            <h2>A BNB Chain trading agent.</h2>
+            <p>
+              A plain-language trade is priced through Binance Agent OS, then compared across PancakeSwap, Uniswap, and LI.FI. The agent prepares the transaction. The wallet signs it.
+            </p>
+            <ul className="spec">
+              <li>Reference market from Agent OS</li>
+              <li>PancakeSwap V2 and V3, Uniswap V2 and V3, LI.FI</li>
+              <li>Unsigned transaction, no key on the agent</li>
+            </ul>
+            <ProjectLinks github={agent?.github} />
+          </article>
+        </div>
+      </section>
+
+      <section className="wide lab" id="experiment">
+        <div>
+          <p className="eyebrow">Experimental</p>
+          <h2>AchLLM</h2>
+          <p className="lede">
+            A phone-native language-model architecture in PyTorch. The model has not been trained. There is no checkpoint, and it is not a product.
+          </p>
+          <ul className="chips">
+            <li>BitLinear</li>
+            <li>Mamba-2</li>
+            <li>Grouped-query attention</li>
+            <li>Sparse MoE</li>
+            <li>Untrained</li>
+          </ul>
+          <div className="cta">
+            <a className="btn" href="/projects/achllm">
+              Read the note
+            </a>
+            <a className="btn" href="https://github.com/Asif2902/AsifLlm">
               GitHub
             </a>
           </div>
         </div>
-        <aside className="index-card" aria-label="Selected work">
-          <p className="label" style={{ color: "#8eb4ee" }}>
-            Selected work
+        <p className="stamp">Work in progress. Do not treat the README’s parameter counts as a measured model.</p>
+      </section>
+
+      <section className="wide names">
+        <p className="eyebrow">Other public work</p>
+        <h2>Sites and tools, with the links that still exist.</h2>
+        <ul className="name-row">
+          {otherWork.map((project) => (
+            <li key={project.id}>
+              <a href={`/work#${project.id}`}>{project.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="page about" id="about">
+        <div>
+          <p className="eyebrow">About</p>
+          <h2>Asif Iqbal</h2>
+        </div>
+        <div>
+          <p>
+            GitHub knows me as Asif2902. I founded AchSwap and I still ship on it: architecture, routing, contracts, APIs, agent integration, deployment, and the maintenance after mainnet. The first AchSwap repository dates from November 2025.
           </p>
-          <a className="index-row flagship" href="#achswap">
-            <em>01</em>
-            <div>
-              <strong>AchSwap</strong>
-              <span>Flagship. DEX aggregator and liquidity infrastructure on Arc Mainnet.</span>
-            </div>
+          <p>
+            WardGate and FairBatch sit beside it. I created both and designed them through to working products. On WardGate I led the technical direction and Jubair implemented parts of the application. On FairBatch I designed the system and developed the demo. Jubair later tested it and made a few further changes. A Dev Studio is a desktop IDE for Android, with the editor and the toolchain on the device. Ach Agent compares BNB Chain routes and prepares the transaction for the wallet to sign.
+          </p>
+          <ul className="rules">
+            <li>The implementation is part of the job, not a handoff after the diagram.</li>
+            <li>A missing audit stays labeled as missing.</li>
+            <li>Other people’s work stays attached to their names.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="page contact" id="contact">
+        <p className="eyebrow">Contact</p>
+        <h2>Write, or open the work.</h2>
+        <p className="lede">The email is the address published in AchSwap’s security docs.</p>
+        <div className="contact-row">
+          <a className="btn primary" href="mailto:support@achswap.app">
+            support@achswap.app
           </a>
-          <a className="index-row" href="#wardgate">
-            <em>02</em>
-            <div>
-              <strong>WardGate</strong>
-              <span>AI payment firewall. Isolated vaults and an MCP gateway on a testnet.</span>
-            </div>
+          <a className="btn" href="https://github.com/Asif2902">
+            GitHub
           </a>
-          <a className="index-row" href="#fairbatch">
-            <em>03</em>
-            <div>
-              <strong>FairBatch</strong>
-              <span>Uniform-price batch exchange in Fe, live on Ethereum Sepolia.</span>
-            </div>
+          <a className="btn" href="https://x.com/0xAsif_eth">
+            X
           </a>
-        </aside>
-      </section>
-
-      <AchSwapSection />
-      <WardGateSection />
-      <FairBatchSection />
-      <OtherWork />
-
-      <section className="band expertise" id="expertise">
-        <div className="wrap">
-          <p className="kicker">Technical expertise</p>
-          <h2>What the repositories actually contain.</h2>
-          <p>No skill bars. These are the domains I work in, named from the code and the docs, not from a template.</p>
-          <div className="grid-4">
-            <article>
-              <h3>Protocol engineering</h3>
-              <ul>
-                <li>Solidity execution contracts and adapters</li>
-                <li>Fe batch-clearing contracts</li>
-                <li>EIP-1167 vaults and permit deposits</li>
-                <li>On-chain minimums and fee delays</li>
-              </ul>
-            </article>
-            <article>
-              <h3>Trading infrastructure</h3>
-              <ul>
-                <li>Indexed pool state and route search</li>
-                <li>Split routes and multi-hop quotes</li>
-                <li>Simulation before a quote is shown</li>
-                <li>Uniform-price batch clearing</li>
-              </ul>
-            </article>
-            <article>
-              <h3>Backend engineering</h3>
-              <ul>
-                <li>Quote and swap API</li>
-                <li>Gasless relay</li>
-                <li>Node services, Vite apps, Vercel and Render deploys</li>
-                <li>Subgraph and pool indexing around AchSwap</li>
-              </ul>
-            </article>
-            <article>
-              <h3>AI agent engineering</h3>
-              <ul>
-                <li>Remote MCP for trading</li>
-                <li>Manual approval versus automatic mode</li>
-                <li>Delegation-framework agent wallets</li>
-                <li>Payment policy, quarantine, and revocation</li>
-              </ul>
-            </article>
-          </div>
+          <a className="btn" href="https://t.me/Oxasif">
+            Telegram
+          </a>
         </div>
       </section>
-
-      <section className="band" id="recognition">
-        <div className="wrap">
-          <p className="kicker">Recognition</p>
-          <h2>What is public, and what it does not mean.</h2>
-          <div className="recognition">
-            <article>
-              <p className="label">Circle Alliance Directory</p>
-              <h3>AchSwap is listed. Circle does not endorse it.</h3>
-              <p>
-                The official listing is on Circle’s Alliance directory. It describes AchSwap as decentralized exchange and liquidity infrastructure on Arc, in the DeFi and Bridge categories, with Arc as the supported chain. The page was last updated 22 September 2026.
-              </p>
-              <p>
-                Circle’s own disclaimer on that page says a listing is third-party content and is not an endorsement, recommendation, or validation. I am not claiming a grant, an investment, an audit, or a security guarantee.
-              </p>
-              <p>
-                <a href="https://partners.circle.com/partner/achswap">partners.circle.com/partner/achswap</a>
-              </p>
-            </article>
-            <article>
-              <p className="label">Public note from an Arc architect</p>
-              <h3>A published account of using the protocol.</h3>
-              <p className="quote">
-                “Just provided liquidity on AchSwap on Arc mainnet. I added liquidity to the USDC/EURC pool.”
-              </p>
-              <p>
-                Manny (<a href="https://x.com/0x_manny1">@0x_manny1</a>), whose X bio describes him as Architect at Arc, posted that on 9 October 2026. He named V2 and V3 liquidity, routing across DEXs, and USDC gas. That is one person’s public post, not an official Arc award.
-              </p>
-              <p>
-                <a href="https://x.com/0x_manny1/status/2108536071130607926">Read the post</a>
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="band" id="about" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <p className="kicker">About</p>
-          <h2>I build the system, and I stay in the code.</h2>
-          <div className="about-grid">
-            <article>
-              <p>
-                I am Asif Iqbal. GitHub knows me as Asif2902. I founded AchSwap and I am the principal engineer on it. The work is product conception, architecture, smart contracts, routing, APIs, agent integration, deployment, and the maintenance that comes after mainnet.
-              </p>
-              <p>
-                The first AchSwap repository dates from November 2025. Since then the system has gone through a testnet-era codebase, a v3 rewrite, a separate contracts repository, a public developer API, gasless execution, and an MCP server that can trade only inside a permission the user signed. I still ship on that line.
-              </p>
-              <p>
-                WardGate and FairBatch sit under AchSwap. I created both, designed them, and led them through to working products. On WardGate I was the product architect and technical lead, and Jubair implemented under that direction. On FairBatch I was the lead developer and completed the demo. Jubair later tested it and made a few further changes. The other shipped work is in the list above: the Android IDE, Monad and Arc apps, the mail tool, the agent, and the two handmade dApps.
-              </p>
-            </article>
-            <article>
-              <h3>How I work</h3>
-              <ul>
-                <li>Hands on the implementation, not only the diagram.</li>
-                <li>Mainnet behavior has to match the docs.</li>
-                <li>A missing audit stays labeled as missing.</li>
-                <li>Other people’s commits stay attached to their names.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="band" id="contact" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <p className="kicker">Contact</p>
-          <h2>Write, or read the code that is public.</h2>
-          <p>The email below is the address published in AchSwap’s security docs. I have not put a personal inbox on this page.</p>
-          <div className="contact-row">
-            <a className="btn primary" href="mailto:0x7asif.gmail.com">
-              0x7asif.gmail.com
-            </a>
-            <a className="btn" href="https://github.com/Asif2902">
-              GitHub · Asif2902
-            </a>
-            <a className="btn" href="https://x.com/0xAsif_eth">
-              X · 0xAsif_eth
-            </a>
-            <a className="btn" href="https://t.me/Oxasif">
-              Telegram · Oxasif
-            </a>
-          </div>
-          <div className="contact-row">
-            <a className="btn" href="https://trade.achswap.app/">
-              AchSwap
-            </a>
-            <a className="btn" href="https://docs.achswap.app/">
-              AchSwap docs
-            </a>
-            <a className="btn" href="https://github.com/achswap">
-              AchSwap organization
-            </a>
-            <a className="btn" href="https://wardgate.vercel.app/">
-              WardGate
-            </a>
-            <a className="btn" href="https://app.fairbatch.xyz/">
-              FairBatch
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer className="site">
-        Facts checked against the repositories, the official docs, and the live apps on 29 November 2026. The AchSwap application repository is private. This page links the public organization.
-      </footer>
-    </main>
+    </>
   );
 }

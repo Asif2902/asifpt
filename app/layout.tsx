@@ -1,36 +1,56 @@
 import type { Metadata } from "next";
+import { Fraunces, Sora, IBM_Plex_Mono } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Sora({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Asif Iqbal — Founder & Principal Engineer",
+  metadataBase: new URL("https://0xasif.me"),
+  title: {
+    default: "Asif Iqbal — Founder & Principal Engineer",
+    template: "%s — Asif Iqbal",
+  },
   description:
-    "Asif Iqbal designs and builds decentralized trading infrastructure, smart contracts, and AI agent systems. AchSwap, on Arc Mainnet, is the flagship.",
+    "Asif Iqbal designs and builds trading infrastructure. AchSwap, a live DEX aggregator on Arc Mainnet, is the flagship.",
   openGraph: {
     title: "Asif Iqbal — Founder & Principal Engineer",
     description:
-      "Protocol engineering, from routing engines and smart contracts to agent payment systems. AchSwap is the flagship.",
+      "Protocol engineering from routing and smart contracts to agent payment systems. AchSwap is the flagship.",
     type: "website",
+    url: "https://0xasif.me",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <a className="skip" href="#work">
-          Skip to work
+        <a className="skip" href="#main">
+          Skip to content
         </a>
         <Nav />
-        {children}
+        <div id="main">{children}</div>
+        <Footer />
       </body>
     </html>
   );
