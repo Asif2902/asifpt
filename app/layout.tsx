@@ -38,6 +38,12 @@ export const metadata: Metadata = {
       "Protocol engineering from routing and smart contracts to agent payment systems. AchSwap is the flagship.",
     type: "website",
     url: "https://0xasif.me",
+    images: [{ url: "/assets/asif.jpg", width: 200, height: 200, alt: "Asif Iqbal" }],
+  },
+  twitter: {
+    card: "summary",
+    creator: "@0xAsif_eth",
+    images: ["/assets/asif.jpg"],
   },
 };
 

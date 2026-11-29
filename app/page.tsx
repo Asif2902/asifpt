@@ -9,7 +9,19 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div className="hero-copy rise">
-          <p className="eyebrow">Founder · Product architect · Principal engineer</p>
+          <a className="who" href="https://x.com/0xAsif_eth">
+            <img
+              className="portrait"
+              src="/assets/asif.jpg"
+              alt=""
+              width={200}
+              height={200}
+            />
+            <span>
+              <span className="eyebrow">Founder · Product architect · Principal engineer</span>
+              <span className="xid">Asif Iqbal · 0xAsif</span>
+            </span>
+          </a>
           <h1>
             I design the system, then I <em>build</em> it.
           </h1>
@@ -211,9 +223,12 @@ export default function HomePage() {
       </section>
 
       <section className="page about" id="about">
-        <div>
-          <p className="eyebrow">About</p>
-          <h2>Asif Iqbal</h2>
+        <div className="about-id">
+          <img className="portrait" src="/assets/asif.jpg" alt="Asif Iqbal" width={200} height={200} />
+          <div>
+            <p className="eyebrow">About</p>
+            <h2>Asif Iqbal</h2>
+          </div>
         </div>
         <div>
           <p>
