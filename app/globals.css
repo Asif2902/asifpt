@@ -287,22 +287,22 @@ h2,
 }
 
 /* ------------------------------------------------------------------
-   Hero: the headline and a live router. This is the one loud thing.
+   Hero: a headline as wide as the page, and three colour tiles that
+   preview the blocks below. The loading animation is the loud part.
 ------------------------------------------------------------------- */
 .hero {
   display: flex;
-  align-items: center;
   min-height: calc(100svh - 4.2rem);
   padding-block: clamp(2.5rem, 6vw, 5rem);
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 .hero-title {
-  font-size: clamp(4rem, 10.2vw, 9.4rem);
+  font-size: clamp(4rem, 11.5vw, 10.6rem);
 }
 .line {
   display: block;
@@ -312,6 +312,55 @@ h2,
 }
 .line > span {
   display: block;
+}
+.hero-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 10rem;
+  padding: 1.15rem 1.25rem;
+  border: 2px solid #fff;
+  border-radius: 22px;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tile:hover {
+  transform: translateY(-6px);
+}
+.tile-chalk {
+  background: var(--chalk);
+  color: var(--ink);
+}
+.tile-violet {
+  background: var(--violet);
+  color: #fff;
+}
+.tile-vermilion {
+  background: var(--vermilion);
+  color: #fff;
+}
+.tile-name {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+.tile-note {
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .router-top {
@@ -423,6 +472,21 @@ h2,
   font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.35;
+}
+
+/* The router demo, on the AchSwap project page. */
+.demo {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.demo h2 {
+  margin-bottom: 1.4rem;
+  font-size: clamp(3rem, 6vw, 5.4rem);
 }
 
 /* ------------------------------------------------------------------
@@ -578,10 +642,21 @@ h2,
 .about-name {
   font-size: clamp(3.6rem, 9vw, 8rem);
 }
+.mail-label {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+.mail-group + .mail-group {
+  margin-top: 1.8rem;
+}
+.contact .cta {
+  margin-top: 2.2rem;
+}
 .mail {
   display: block;
   color: #fff;
-  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
@@ -841,12 +916,180 @@ footer.site p {
 }
 
 /* ------------------------------------------------------------------
-   Motion: one orchestrated moment on load. The headline rises line by
-   line, then the flows fill in. Nothing else moves on its own.
+   Motion. One orchestrated moment when the home page loads:
+   1. four lanes draw themselves, the way the router splits a trade
+   2. four colour curtains slide away, one after another
+   3. the headline rises and the three tiles pop in
+   --lead is how long the hero waits for the curtains. It is 0 when the
+   visitor comes from another page of this site, and the intro is skipped.
 ------------------------------------------------------------------- */
+:root {
+  --lead: 1.75s;
+}
+html[data-intro="skip"] {
+  --lead: 0s;
+}
+html[data-intro="skip"] .intro {
+  display: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  /* Gone for good once the last curtain has left. */
+  animation: in-gone 0s linear 2.6s forwards;
+}
+.intro-lane {
+  position: relative;
+  flex: 1 1 0;
+}
+.intro-lane:nth-child(odd) {
+  --dir: -1;
+}
+.intro-lane:nth-child(even) {
+  --dir: 1;
+}
+.intro-lane:nth-child(1) {
+  --c: var(--vermilion);
+}
+.intro-lane:nth-child(2) {
+  --c: var(--chalk);
+}
+.intro-lane:nth-child(3) {
+  --c: var(--violet);
+}
+.intro-lane:nth-child(4) {
+  --c: var(--vermilion);
+}
+/* Longhands only, so the per-curtain delays below are not reset by a shorthand. */
+.intro-lane span {
+  position: absolute;
+  inset: -1px 0;
+  animation-name: in-wipe;
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+}
+.intro-over {
+  background: var(--ink);
+  animation-delay: calc(1.55s + var(--i) * 60ms);
+}
+.intro-under {
+  background: var(--c);
+  animation-delay: calc(1.64s + var(--i) * 60ms);
+}
+.intro-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: in-art-out 0.3s ease-in 1.45s forwards;
+}
+.intro-art svg {
+  width: min(88vw, 980px);
+  height: auto;
+  overflow: visible;
+}
+.in-line {
+  fill: none;
+  stroke: #fff;
+  /* A dash and a long gap, started a hair past the end, so no zero-length dash leaves a tick. */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  animation: in-draw 0.55s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+.in-a {
+  animation-delay: calc(100ms + var(--i) * 70ms);
+}
+.in-b {
+  animation-delay: calc(650ms + var(--i) * 70ms);
+}
+.in-node,
+.in-end {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: in-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+.in-node {
+  animation-delay: calc(450ms + var(--i) * 70ms);
+}
+.in-node rect {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.in-id {
+  fill: #fff;
+  font: 800 24px var(--font);
+  font-stretch: 70%;
+}
+.in-pct {
+  fill: #fff;
+  font: 650 17px var(--font);
+}
+.in-end {
+  fill: #fff;
+}
+.in-end-a {
+  animation-delay: 0s;
+}
+.in-end-b {
+  animation-delay: 1.35s;
+}
+
+@keyframes in-draw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes in-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes in-art-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes in-wipe {
+  to {
+    transform: translateX(calc(var(--dir) * 101%));
+  }
+}
+@keyframes in-gone {
+  to {
+    visibility: hidden;
+  }
+}
 @keyframes rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(125%);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.94);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
 @keyframes fill {
@@ -857,7 +1100,15 @@ footer.site p {
 @media (prefers-reduced-motion: no-preference) {
   .line > span {
     animation: rise 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
-    animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+    animation-delay: calc(var(--lead) + var(--i, 0) * 110ms + 100ms);
+  }
+  .hero-rest {
+    animation: fade 0.7s ease backwards;
+    animation-delay: calc(var(--lead) + 450ms);
+  }
+  .tile {
+    animation: pop-in 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: calc(var(--lead) + 500ms + var(--i, 0) * 100ms);
   }
   .rt-flow {
     animation: fill 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s backwards;
@@ -867,9 +1118,13 @@ footer.site p {
   html {
     scroll-behavior: auto;
   }
+  .intro {
+    display: none;
+  }
   .rt-flow,
   .rt-node,
-  .btn {
+  .btn,
+  .tile {
     transition: none;
   }
 }
@@ -904,7 +1159,8 @@ footer.site p {
   .hero {
     min-height: 0;
   }
-  .hero-grid,
+  .hero-foot,
+  .demo-grid,
   .product-grid,
   .about-grid,
   .study-grid,
@@ -930,6 +1186,20 @@ footer.site p {
 }
 
 @media (max-width: 560px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+  }
+  .tile-note {
+    text-align: right;
+  }
   .pipe {
     grid-template-columns: minmax(0, 1fr);
   }
