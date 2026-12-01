@@ -1,5 +1,6 @@
 const links = [
   ["/#achswap", "AchSwap"],
+  ["/#adev", "ADEV Studio"],
   ["/#wardgate", "WardGate"],
   ["/#fairbatch", "FairBatch"],
   ["/#more", "More work"],
@@ -9,6 +10,7 @@ export function Nav() {
   return (
     <header className="nav">
       <a className="brand" href="/">
+        <img className="brand-avatar" src="/assets/asif.jpg" alt="" width={38} height={38} />
         Asif Iqbal
       </a>
       <label className="nav-toggle">

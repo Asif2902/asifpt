@@ -7,6 +7,7 @@
   --cobalt: #0b3fd1;
   --violet: #5b4bdb;
   --vermilion: #c2371a;
+  --sun: #ffc233;
 
   --font: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 3rem);
@@ -44,6 +45,12 @@
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.9);
   --line: rgba(255, 255, 255, 0.42);
+}
+.tone-sun {
+  --bg: var(--sun);
+  --fg: var(--ink);
+  --muted: #3a3520;
+  --line: rgba(12, 18, 38, 0.32);
 }
 .tone-ink {
   --bg: var(--ink);
@@ -221,6 +228,8 @@ h2,
   position: sticky;
   top: 0;
   z-index: 20;
+  box-sizing: border-box;
+  min-height: 4.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -232,12 +241,23 @@ h2,
   color: var(--ink);
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   color: var(--ink);
   font-size: 1.75rem;
   font-weight: 800;
   font-stretch: 70%;
   line-height: 1;
   text-decoration: none;
+}
+/* The portrait is the logo. The loading animation flies it into this spot. */
+.brand-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
 }
 .nav-links {
   display: flex;
@@ -321,7 +341,7 @@ h2,
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
   margin: 0;
   padding: 0;
@@ -332,7 +352,7 @@ h2,
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  min-height: 10rem;
+  min-height: 8.5rem;
   padding: 1.15rem 1.25rem;
   border: 2px solid #fff;
   border-radius: 22px;
@@ -344,6 +364,10 @@ h2,
 }
 .tile-chalk {
   background: var(--chalk);
+  color: var(--ink);
+}
+.tile-sun {
+  background: var(--sun);
   color: var(--ink);
 }
 .tile-violet {
@@ -572,6 +596,82 @@ h2,
 }
 
 /* ------------------------------------------------------------------
+   ADEV Studio: a yellow block, with phones rising from its bottom edge
+------------------------------------------------------------------- */
+.adev {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.adev-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.adev h2 {
+  font-size: clamp(3rem, 6.4vw, 6rem);
+}
+.adev .pills {
+  margin: 0;
+  gap: 0.6rem;
+}
+.adev .pills li {
+  padding: 0.5rem 1.15rem;
+  font-size: 1.05rem;
+  background: rgba(12, 18, 38, 0.07);
+}
+.app-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 1.4rem;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.phones {
+  --cw: clamp(11rem, 24vw, 20rem);
+  position: relative;
+  height: clamp(22rem, 46vw, 40rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.phone {
+  position: absolute;
+  top: var(--top, 0);
+  left: 50%;
+  width: var(--w, var(--cw));
+  margin: 0;
+  border: 5px solid var(--ink);
+  border-radius: 2.2rem;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -24px rgba(12, 18, 38, 0.6);
+  transform: translateX(calc(-50% + var(--x, 0px))) rotate(var(--r, 0deg));
+  transform-origin: 50% 100%;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.phone-c {
+  z-index: 3;
+}
+.phone-l,
+.phone-r {
+  --w: calc(var(--cw) * 0.86);
+  --top: 3.5rem;
+  z-index: 2;
+}
+.phone-l {
+  --x: calc(var(--cw) * -0.8);
+  --r: -5deg;
+}
+.phone-r {
+  --x: calc(var(--cw) * 0.8);
+  --r: 5deg;
+}
+
+/* ------------------------------------------------------------------
    More work: big names, one line each
 ------------------------------------------------------------------- */
 .more-title {
@@ -698,6 +798,25 @@ footer.site p {
 }
 .study-hero p {
   max-width: 36rem;
+}
+.has-phones {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.has-phones .study-grid {
+  align-items: end;
+}
+.has-phones .study-copy {
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+.has-phones h1 {
+  max-width: none;
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+}
+.has-phones .phones {
+  --cw: clamp(10rem, 20vw, 17rem);
+  height: clamp(20rem, 40vw, 38rem);
+  margin-top: 0;
 }
 .study-grid {
   display: grid;
@@ -916,15 +1035,19 @@ footer.site p {
 }
 
 /* ------------------------------------------------------------------
-   Motion. One orchestrated moment when the home page loads:
-   1. four lanes draw themselves, the way the router splits a trade
-   2. four colour curtains slide away, one after another
-   3. the headline rises and the three tiles pop in
-   --lead is how long the hero waits for the curtains. It is 0 when the
-   visitor comes from another page of this site, and the intro is skipped.
+   Motion. One orchestrated moment when the home page loads, built
+   around the portrait:
+   1. a ring draws itself around the portrait while chalk doodles
+      appear on a dark board (x times y equals k is the rule behind
+      the pools AchSwap routes through)
+   2. a blue circle opens from the portrait and fills the screen
+   3. the portrait shrinks and flies into the nav, where it stays as
+      the logo, while the headline rises and the tiles pop in
+   --lead is how long the hero waits. It is 0 when the visitor comes
+   from another page of this site, and then the intro is skipped.
 ------------------------------------------------------------------- */
 :root {
-  --lead: 1.75s;
+  --lead: 2.2s;
 }
 html[data-intro="skip"] {
   --lead: 0s;
@@ -934,112 +1057,137 @@ html[data-intro="skip"] .intro {
 }
 
 .intro {
+  --av: 132px;
+  --k: 0.2879; /* nav portrait size (38px) divided by --av */
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: flex;
-  flex-direction: column;
   pointer-events: none;
-  /* Gone for good once the last curtain has left. */
-  animation: in-gone 0s linear 2.6s forwards;
+  /* Gone for good once the portrait has landed. */
+  animation: in-gone 0s linear 2.85s forwards;
 }
-.intro-lane {
-  position: relative;
-  flex: 1 1 0;
-}
-.intro-lane:nth-child(odd) {
-  --dir: -1;
-}
-.intro-lane:nth-child(even) {
-  --dir: 1;
-}
-.intro-lane:nth-child(1) {
-  --c: var(--vermilion);
-}
-.intro-lane:nth-child(2) {
-  --c: var(--chalk);
-}
-.intro-lane:nth-child(3) {
-  --c: var(--violet);
-}
-.intro-lane:nth-child(4) {
-  --c: var(--vermilion);
-}
-/* Longhands only, so the per-curtain delays below are not reset by a shorthand. */
-.intro-lane span {
-  position: absolute;
-  inset: -1px 0;
-  animation-name: in-wipe;
-  animation-duration: 0.65s;
-  animation-timing-function: cubic-bezier(0.76, 0, 0.2, 1);
-  animation-fill-mode: forwards;
-}
-.intro-over {
-  background: var(--ink);
-  animation-delay: calc(1.55s + var(--i) * 60ms);
-}
-.intro-under {
-  background: var(--c);
-  animation-delay: calc(1.64s + var(--i) * 60ms);
-}
-.intro-art {
+.in-ink,
+.in-board,
+.in-iris {
   position: absolute;
   inset: 0;
+}
+.in-ink {
+  background: var(--ink);
+}
+.in-board {
   display: grid;
   place-items: center;
-  animation: in-art-out 0.3s ease-in 1.45s forwards;
 }
-.intro-art svg {
-  width: min(88vw, 980px);
+/* Once the blue circle covers them, the board and the ink go, so the circle fades onto the hero. */
+.in-ink,
+.in-board {
+  animation: in-gone 0s linear 2.15s forwards;
+}
+.in-chalk {
+  grid-area: 1 / 1;
   height: auto;
   overflow: visible;
 }
-.in-line {
+.in-wide {
+  width: min(96vw, 1180px, 160vh);
+  width: min(96vw, 1180px, 160dvh);
+}
+.in-tall {
+  display: none;
+  width: min(100vw, 48vh);
+  width: min(100vw, 48dvh);
+}
+@media (max-aspect-ratio: 1/1) {
+  .in-wide {
+    display: none;
+  }
+  .in-tall {
+    display: block;
+  }
+}
+.in-d {
   fill: none;
   stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   /* A dash and a long gap, started a hair past the end, so no zero-length dash leaves a tick. */
   stroke-dasharray: 1 2;
   stroke-dashoffset: 1.02;
-  animation: in-draw 0.55s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  opacity: 0.85;
+  animation: in-draw 0.5s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  animation-delay: calc(250ms + var(--i) * 110ms);
 }
-.in-a {
-  animation-delay: calc(100ms + var(--i) * 70ms);
+.in-thin {
+  stroke-width: 2;
+  opacity: 0.55;
 }
-.in-b {
-  animation-delay: calc(650ms + var(--i) * 70ms);
-}
-.in-node,
-.in-end {
+.in-dot {
+  fill: #fff;
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: in-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+  animation: in-pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) 0.85s forwards;
 }
-.in-node {
-  animation-delay: calc(450ms + var(--i) * 70ms);
-}
-.in-node rect {
-  fill: var(--ink);
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-.in-id {
+.in-label {
   fill: #fff;
-  font: 800 24px var(--font);
+  font-family: var(--font);
+  font-weight: 800;
   font-stretch: 70%;
+  opacity: 0;
+  animation: in-fade 0.5s ease 1s forwards;
 }
-.in-pct {
-  fill: #fff;
-  font: 650 17px var(--font);
+.in-iris {
+  background: var(--cobalt);
+  clip-path: circle(0 at 50% 50%);
+  animation:
+    in-iris 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards,
+    in-fade-out 0.4s ease 2.15s forwards;
 }
-.in-end {
-  fill: #fff;
+.in-avatar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--av);
+  height: var(--av);
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  animation:
+    in-avpop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s backwards,
+    in-fly 0.6s cubic-bezier(0.65, 0, 0.15, 1) 2.1s forwards;
 }
-.in-end-a {
-  animation-delay: 0s;
+.in-avatar img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #fff;
+  border-radius: 21%;
+  background: var(--ink);
+  object-fit: cover;
 }
-.in-end-b {
-  animation-delay: 1.35s;
+.in-ring {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  overflow: visible;
+  animation: in-fade-out 0.2s ease 1.5s forwards;
+}
+.in-ring rect {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  animation: in-draw 1.25s cubic-bezier(0.45, 0, 0.25, 1) 0.2s forwards;
+}
+@media (max-width: 600px) {
+  .intro {
+    --av: 108px;
+    --k: 0.352;
+  }
 }
 
 @keyframes in-draw {
@@ -1060,20 +1208,46 @@ html[data-intro="skip"] .intro {
     transform: scale(1);
   }
 }
-@keyframes in-art-out {
+@keyframes in-fade {
   to {
-    opacity: 0;
-    transform: scale(1.06);
+    opacity: 1;
   }
 }
-@keyframes in-wipe {
+@keyframes in-fade-out {
   to {
-    transform: translateX(calc(var(--dir) * 101%));
+    opacity: 0;
+  }
+}
+@keyframes in-iris {
+  to {
+    clip-path: circle(75vmax at 50% 50%);
+  }
+}
+@keyframes in-avpop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+@keyframes in-fly {
+  to {
+    left: calc(var(--edge) + 19px);
+    top: 2.1rem;
+    transform: translate(-50%, -50%) scale(var(--k)) rotate(0deg);
   }
 }
 @keyframes in-gone {
   to {
     visibility: hidden;
+  }
+}
+@keyframes brand-in {
+  from {
+    opacity: 0;
   }
 }
 @keyframes rise {
@@ -1112,6 +1286,13 @@ html[data-intro="skip"] .intro {
   }
   .rt-flow {
     animation: fill 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s backwards;
+  }
+  /* The nav portrait waits for the flying one to land. */
+  body:has(.intro) .brand-avatar {
+    animation: brand-in 0.01s linear 2.7s backwards;
+  }
+  html[data-intro="skip"] .brand-avatar {
+    animation: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1160,6 +1341,7 @@ html[data-intro="skip"] .intro {
     min-height: 0;
   }
   .hero-foot,
+  .adev-head,
   .demo-grid,
   .product-grid,
   .about-grid,
@@ -1175,6 +1357,9 @@ html[data-intro="skip"] .intro {
   }
   .pipe {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .has-phones .study-copy {
+    padding-bottom: 2rem;
   }
   .row {
     grid-template-columns: minmax(0, 1fr);
