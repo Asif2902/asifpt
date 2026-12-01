@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 export default function WardGatePage() {
   return (
     <article>
-      <header className="study-hero">
+      <header className="study-hero tone-violet">
         <div className="wide study-grid">
           <div>
-            <a className="back" href="/#work">
-              Back to work
+            <a className="back" href="/#wardgate">
+              Back home
             </a>
-            <p className="eyebrow">02 · AI agent payments · testnet</p>
+            <p className="eyebrow">AI agent payments, on testnet</p>
             <h1>A firewall between an agent and the money.</h1>
-            <p className="role">Project creator · Technical lead · Product architect</p>
+            <p className="role">Project creator, technical lead, product architect</p>
             <p>
               WardGate is a non-custodial payment firewall for AI agents. A user deploys an isolated vault, funds it with tUSD8, and lets an MCP client pay only inside limits the vault enforces. It is live on QDay Aevum, chain 44005. It is not on a mainnet.
             </p>

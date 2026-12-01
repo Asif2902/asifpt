@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 export default function AchSwapPage() {
   return (
     <article>
-      <header className="study-hero">
+      <header className="study-hero tone-cobalt">
         <div className="wide study-grid">
           <div>
-            <a className="back" href="/#work">
-              Back to work
+            <a className="back" href="/#achswap">
+              Back home
             </a>
-            <p className="eyebrow">Flagship · Arc Mainnet · chain 5042</p>
-            <img className="lockup" src="/assets/achswap-lockup-white.svg" alt="AchSwap" />
+            <p className="eyebrow">Flagship on Arc Mainnet, chain 5042</p>
+            <img className="lockup" src="/assets/achswap-lockup-white.svg" alt="AchSwap" width={1537} height={301} />
             <h1>A trading system, built and kept running.</h1>
             <p className="role">Founder &amp; Principal Engineer</p>
             <p>

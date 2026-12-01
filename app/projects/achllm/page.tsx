@@ -9,19 +9,19 @@ export const metadata: Metadata = {
 export default function AchLlmPage() {
   return (
     <article>
-      <header className="study-hero">
+      <header className="study-hero tone-ink">
         <div className="page">
-          <a className="back" href="/#experiment">
-            Back to work
+          <a className="back" href="/#more">
+            Back home
           </a>
-          <p className="eyebrow">Experimental · not trained</p>
+          <p className="eyebrow">An experiment, not trained</p>
           <h1>AchLLM is a design, not a model that speaks.</h1>
           <p className="lede">
             The repository holds a PyTorch architecture aimed at a phone-sized language model. No training run has produced a checkpoint here. Nothing on this page is a measured loss, a demo, or a product.
           </p>
           <div className="cta">
             <a className="btn primary" href="https://github.com/Asif2902/AsifLlm">
-              GitHub · Asif2902/AsifLlm
+              GitHub: Asif2902/AsifLlm
             </a>
           </div>
         </div>
