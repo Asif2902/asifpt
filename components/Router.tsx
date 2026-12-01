@@ -79,7 +79,7 @@ export function Router() {
           ? "At this size one pool is enough."
           : `Split across ${used} pools, it pays ${split.gainPct.toFixed(2)}% more than the best single pool.`}
       </p>
-      <p className="fine">An illustration with four invented pools. Not live data.</p>
+      <p className="fine">An illustration with four invented pools. Gas is ignored. Not live data.</p>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Router } from "@/components/Router";
+import { Intro } from "@/components/Intro";
 import { otherWork, products, type OtherProject } from "@/lib/projects";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -31,34 +31,50 @@ const rows: OtherProject[] = [products[0], products[1], achllm, ...otherWork];
 export default function HomePage() {
   return (
     <>
+      <Intro />
       <section className="block tone-cobalt hero" id="top">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <h1 className="display hero-title">
-              <span className="line" style={step(0)}>
-                <span>I build</span>
-              </span>
-              <span className="line" style={step(1)}>
-                <span>protocols</span>
-              </span>
-              <span className="line" style={step(2)}>
-                <span>that move</span>
-              </span>
-              <span className="line" style={step(3)}>
-                <span>money.</span>
-              </span>
-            </h1>
-            <p className="lede">Founder and principal engineer of AchSwap, live on Arc Mainnet.</p>
-            <div className="cta">
-              <a className="btn btn-solid" href="https://trade.achswap.app/">
-                Open AchSwap
-              </a>
-              <a className="btn" href="#achswap">
-                See the work
-              </a>
+        <div className="wrap hero-stack">
+          <h1 className="display hero-title">
+            <span className="line" style={step(0)}>
+              <span>I build protocols</span>
+            </span>
+            <span className="line" style={step(1)}>
+              <span>that move money.</span>
+            </span>
+          </h1>
+          <div className="hero-foot">
+            <div className="hero-rest">
+              <p className="lede">Founder and principal engineer of AchSwap, live on Arc Mainnet.</p>
+              <div className="cta">
+                <a className="btn btn-solid" href="https://trade.achswap.app/">
+                  Open AchSwap
+                </a>
+                <a className="btn" href="#achswap">
+                  See the work
+                </a>
+              </div>
             </div>
+            <ul className="tiles" aria-label="Featured work">
+              <li>
+                <a className="tile tile-chalk" style={step(0)} href="#achswap">
+                  <span className="tile-name display">AchSwap</span>
+                  <span className="tile-note">Live on Arc Mainnet</span>
+                </a>
+              </li>
+              <li>
+                <a className="tile tile-violet" style={step(1)} href="#wardgate">
+                  <span className="tile-name display">WardGate</span>
+                  <span className="tile-note">Testnet on QDay Aevum</span>
+                </a>
+              </li>
+              <li>
+                <a className="tile tile-vermilion" style={step(2)} href="#fairbatch">
+                  <span className="tile-name display">FairBatch</span>
+                  <span className="tile-note">Testnet on Ethereum Sepolia</span>
+                </a>
+              </li>
+            </ul>
           </div>
-          <Router />
         </div>
       </section>
 
@@ -225,9 +241,18 @@ export default function HomePage() {
             <p className="fine">Other people’s work stays credited to them on each project page.</p>
           </div>
           <div className="contact">
-            <a className="mail display" href="mailto:support@achswap.app">
-              support@achswap.app
-            </a>
+            <div className="mail-group">
+              <p className="mail-label">Personal</p>
+              <a className="mail display" href="mailto:0x7asif@gmail.com">
+                0x7asif@gmail.com
+              </a>
+            </div>
+            <div className="mail-group">
+              <p className="mail-label">AchSwap enquiries</p>
+              <a className="mail display" href="mailto:asif@achswap.app">
+                asif@achswap.app
+              </a>
+            </div>
             <div className="cta">
               <a className="btn" href="https://github.com/Asif2902">
                 GitHub

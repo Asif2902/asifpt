@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectLinks } from "@/components/ProjectLinks";
+import { Router } from "@/components/Router";
 import { Shot } from "@/components/Shot";
 
 export const metadata: Metadata = {
@@ -43,6 +44,18 @@ export default function AchSwapPage() {
           />
         </div>
       </header>
+
+      <section className="block tone-ink demo" id="router">
+        <div className="wrap demo-grid">
+          <div>
+            <h2 className="display">One trade, split across pools.</h2>
+            <p className="lede">
+              A large trade moves a single pool’s price. Drag the slider and watch the router spread it across pools.
+            </p>
+          </div>
+          <Router />
+        </div>
+      </section>
 
       <div className="on-paper">
         <div className="page essay">
