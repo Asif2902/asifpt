@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LlamaStats } from "@/components/LlamaStats";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Router } from "@/components/Router";
 import { Shot } from "@/components/Shot";
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
   description:
     "Case study of AchSwap, the DEX aggregator and liquidity system Asif Iqbal founded and builds on Arc Mainnet.",
 };
+
+export const revalidate = 3600;
 
 export default function AchSwapPage() {
   return (
@@ -44,6 +47,8 @@ export default function AchSwapPage() {
           />
         </div>
       </header>
+
+      <LlamaStats />
 
       <section className="block tone-ink demo" id="router">
         <div className="wrap demo-grid">

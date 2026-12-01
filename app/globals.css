@@ -1026,6 +1026,75 @@ footer.site p {
   border-color: var(--ink);
 }
 
+/* DefiLlama figures on the AchSwap case study. Chalk, between the cobalt header and the router demo. */
+.llama {
+  padding-block: clamp(2.6rem, 6vw, 4.5rem);
+}
+.llama .eyebrow {
+  color: var(--cobalt);
+}
+.llama h2 {
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+.llama-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.llama-grid article {
+  padding: 1.15rem 1.2rem 0.4rem;
+  border-top: 4px solid var(--cobalt);
+  border-radius: 14px;
+  background: #fff;
+}
+.llama-grid h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.llama-now {
+  margin: 0.7rem 0 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.llama-window {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.llama-grid dl {
+  margin: 0;
+}
+.llama-grid dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.llama-grid dt {
+  color: var(--muted);
+  font-weight: 650;
+}
+.llama-grid dd {
+  margin: 0;
+  font-weight: 700;
+}
+.llama .fine {
+  max-width: 46rem;
+}
+.llama .fine a {
+  font-weight: 650;
+}
+
 .miss {
   padding: 16vh 0 18vh;
 }
@@ -1346,7 +1415,8 @@ html[data-intro="skip"] .intro {
   .product-grid,
   .about-grid,
   .study-grid,
-  .split {
+  .split,
+  .llama-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .about-grid {
