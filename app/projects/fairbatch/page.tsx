@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 export default function FairBatchPage() {
   return (
     <article>
-      <header className="study-hero">
+      <header className="study-hero tone-vermilion">
         <div className="wide study-grid">
           <div>
-            <a className="back" href="/#work">
-              Back to work
+            <a className="back" href="/#fairbatch">
+              Back home
             </a>
-            <p className="eyebrow">03 · Uniform-price batch · Sepolia</p>
+            <p className="eyebrow">Uniform-price batch exchange, on Sepolia</p>
             <h1>One price for every order in the round.</h1>
-            <p className="role">Project creator · Lead developer · Product architect</p>
+            <p className="role">Project creator, lead developer, product architect</p>
             <p>
               FairBatch collects orders into a round and clears the filled orders at one price. On a sequential AMM, the first trade in a block and the last trade in that block pay different prices. That gap is what a sandwich uses. A uniform clearing price is meant to remove it inside the round.
             </p>

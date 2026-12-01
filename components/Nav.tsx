@@ -1,16 +1,15 @@
 const links = [
-  ["/#work", "Work"],
-  ["/projects/achswap", "AchSwap"],
-  ["/work", "All work"],
-  ["/#about", "About"],
+  ["/#achswap", "AchSwap"],
+  ["/#wardgate", "WardGate"],
+  ["/#fairbatch", "FairBatch"],
+  ["/#more", "More work"],
 ];
 
 export function Nav() {
   return (
     <header className="nav">
       <a className="brand" href="/">
-        <span>Asif Iqbal</span>
-        <small>0xasif</small>
+        Asif Iqbal
       </a>
       <label className="nav-toggle">
         Menu
