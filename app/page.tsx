@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Intro } from "@/components/Intro";
+import { Phones } from "@/components/Phones";
 import { otherWork, products, type OtherProject } from "@/lib/projects";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -26,7 +27,8 @@ const achllm: OtherProject = {
   github: { href: "https://github.com/Asif2902/AsifLlm", label: "GitHub" },
 };
 
-const rows: OtherProject[] = [products[0], products[1], achllm, ...otherWork];
+// A Dev Studio has its own block above, so it is not repeated in this list.
+const rows: OtherProject[] = [products[1], achllm, ...otherWork];
 
 export default function HomePage() {
   return (
@@ -62,13 +64,19 @@ export default function HomePage() {
                 </a>
               </li>
               <li>
-                <a className="tile tile-violet" style={step(1)} href="#wardgate">
+                <a className="tile tile-sun" style={step(1)} href="#adev">
+                  <span className="tile-name display">ADEV Studio</span>
+                  <span className="tile-note">Beta for Android</span>
+                </a>
+              </li>
+              <li>
+                <a className="tile tile-violet" style={step(2)} href="#wardgate">
                   <span className="tile-name display">WardGate</span>
                   <span className="tile-note">Testnet on QDay Aevum</span>
                 </a>
               </li>
               <li>
-                <a className="tile tile-vermilion" style={step(2)} href="#fairbatch">
+                <a className="tile tile-vermilion" style={step(3)} href="#fairbatch">
                   <span className="tile-name display">FairBatch</span>
                   <span className="tile-note">Testnet on Ethereum Sepolia</span>
                 </a>
@@ -117,6 +125,45 @@ export default function HomePage() {
               height={550}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="block tone-sun adev" id="adev">
+        <div className="wrap">
+          <div className="adev-head">
+            <div className="adev-copy">
+              <img className="app-icon" src="/assets/adev-logo.png" alt="" width={72} height={72} />
+              <h2 className="display">A full dev environment inside an Android app.</h2>
+              <p className="lede">
+                A code editor, real terminals, Git, and Node, npm and Python that run on the phone itself.
+              </p>
+              <p className="fine">
+                I created it. Beta for Android 10 and up. The source is public under GPL-3.0. The repository is called
+                MobileIDE.
+              </p>
+              <div className="cta">
+                <a className="btn btn-solid" href="https://www.getadev.tech">
+                  Product site
+                </a>
+                <a className="btn" href="/projects/adev-studio">
+                  Project details
+                </a>
+                <a className="btn" href="https://github.com/Asif2902/MobileIDE">
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <ul className="pills" aria-label="What runs on the phone">
+              <li>Monaco editor</li>
+              <li>Terminals</li>
+              <li>Git</li>
+              <li>Node</li>
+              <li>npm</li>
+              <li>Python</li>
+              <li>Next.js dev server</li>
+            </ul>
+          </div>
+          <Phones />
         </div>
       </section>
 
