@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Cli } from "@/components/Cli";
 import { Intro } from "@/components/Intro";
 import { Phones } from "@/components/Phones";
 import { otherWork, products, type OtherProject } from "@/lib/projects";
@@ -125,6 +126,40 @@ export default function HomePage() {
               height={550}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="block tone-ink product" id="mcp">
+        <div className="wrap product-grid">
+          <div className="product-copy">
+            <p className="chip">npm package, Arc Testnet</p>
+            <h2 className="display">The agent can ask. It cannot sign.</h2>
+            <p className="lede">
+              Achswap MCP is the local signer I wrote for AchSwap. An AI client gets the tools. The private key stays
+              on the machine, and a write waits in the terminal until you approve it.
+            </p>
+            <ul className="pills" aria-label="What Achswap MCP does">
+              <li>Local signer</li>
+              <li>Manual approval</li>
+              <li>OS vault</li>
+              <li>37 tools</li>
+            </ul>
+            <p className="fine">
+              Published as @achswap/mcp-sdk 1.2.0, GPL-3.0. The default chain is Arc Testnet, 5042002, not Arc Mainnet.
+            </p>
+            <div className="cta">
+              <a className="btn btn-solid" href="https://www.npmjs.com/package/@achswap/mcp-sdk">
+                npm
+              </a>
+              <a className="btn" href="/projects/achswap-mcp">
+                Project details
+              </a>
+              <a className="btn" href="https://github.com/Asif2902/Achswap-mcp">
+                GitHub
+              </a>
+            </div>
+          </div>
+          <Cli />
         </div>
       </section>
 
