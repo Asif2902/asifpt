@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Cli } from "@/components/Cli";
 import { Intro } from "@/components/Intro";
 import { Phones } from "@/components/Phones";
+import { Shot } from "@/components/Shot";
 import { otherWork, products, type OtherProject } from "@/lib/projects";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -112,6 +113,9 @@ export default function HomePage() {
               <a className="btn" href="/projects/achswap">
                 Project details
               </a>
+              <a className="btn" href="https://developer.achswap.app/">
+                Developer Portal
+              </a>
               <a className="btn" href="https://docs.achswap.app/">
                 Docs
               </a>
@@ -125,6 +129,48 @@ export default function HomePage() {
               width={448}
               height={550}
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="block tone-cobalt product product-flip" id="api">
+        <div className="wrap product-grid">
+          <Shot
+            src="/assets/devportal-landing.jpg"
+            alt="AchSwap Developer Portal landing screen with an example USDC to EURC quote and Google and GitHub sign-in"
+            url="developer.achswap.app"
+            width={1024}
+            height={538}
+          />
+          <div className="product-copy">
+            <p className="chip">REST API &amp; Portal · Arc Mainnet</p>
+            <h2 className="display">One REST API for Arc liquidity.</h2>
+            <p className="lede">
+              Simulated exact-input quotes, ready-to-sign swap transactions, token metadata, and volume on
+              AchRouteExecutorV2 — with self-service keys, a live playground, and 90-day telemetry.
+            </p>
+            <ul className="pills" aria-label="What the Developer API provides">
+              <li>0% swap fee</li>
+              <li>Self-service keys</li>
+              <li>Live playground</li>
+              <li>90-day telemetry</li>
+              <li>Partner fees</li>
+            </ul>
+            <p className="fine">
+              I built the API, portal UI, playground, and telemetry. Authentication was built by Sukanto. Live on Arc
+              Mainnet.
+            </p>
+            <div className="cta">
+              <a className="btn btn-solid" href="https://developer.achswap.app/">
+                Developer Portal
+              </a>
+              <a className="btn" href="/projects/developer-api">
+                Project details
+              </a>
+              <a className="btn" href="https://docs.achswap.app/developers/developer-api">
+                API docs
+              </a>
+            </div>
           </div>
         </div>
       </section>

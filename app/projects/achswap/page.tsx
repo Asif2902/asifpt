@@ -31,6 +31,8 @@ export default function AchSwapPage() {
             <ProjectLinks
               live={[
                 { href: "https://trade.achswap.app/", label: "Open the app" },
+                { href: "https://developer.achswap.app/", label: "Developer Portal" },
+                { href: "https://trade.achswap.app/analytics", label: "Analytics" },
                 { href: "https://docs.achswap.app/", label: "Documentation" },
                 { href: "https://partners.circle.com/partner/achswap", label: "Circle Alliance" },
               ]}
@@ -104,7 +106,19 @@ export default function AchSwapPage() {
             </ol>
             <div className="prose">
               <p>
-                The partner Developer API is the AchSwap path only. It returns AchRouteExecutorV2 transactions. It does not return KyberSwap or LI.FI routes. Identical quotes inside a few seconds share one result.
+                The partner Developer API (<code>/api/v1/quote</code>, <code>/api/v1/swap</code>,{" "}
+                <code>/api/v1/tokens</code>, and <code>/api/v1/volume</code>) is the AchSwap path only. It returns{" "}
+                <code>AchRouteExecutorV2</code> transactions with no KyberSwap or LI.FI routes, and identical quotes
+                inside three seconds share one result. Integrators manage free self-service keys, live Playground calls,
+                and 90-day quoted vs routed volume telemetry at{" "}
+                <a href="https://developer.achswap.app/">developer.achswap.app</a> (see the{" "}
+                <a href="/projects/developer-api">Developer API case study</a>).
+              </p>
+              <p>
+                A public <a href="https://trade.achswap.app/analytics">Analytics</a> page aggregates verified on-chain
+                executor events and LI.FI transfer records into daily swap and bridge volume, top pairs and tokens, and
+                a separate routing-source breakdown across AchSwap, KyberSwap, and LI.FI without exposing wallet
+                addresses or fee revenue.
               </p>
             </div>
           </section>
@@ -114,7 +128,7 @@ export default function AchSwapPage() {
             <h2>An indexed book, then a simulated plan.</h2>
             <div className="prose">
               <p>
-                The router discovers pools, follows factory and pool events, and prices candidates with each pool’s own integer math, including that pool’s fee. It searches direct routes and routes of up to three hops through liquid intermediates such as USDC, EURC, and cirBTC. It can split a trade across up to eight branches when the split pays more after gas.
+                The router discovers pools, follows factory and pool events, and prices candidates with each pool’s own integer math, including that pool’s fee. Its Pricing V2 engine searches direct routes and routes of up to four hops through liquid intermediates such as USDC, EURC, and cirBTC, solving continuous KKT split allocations with exact pairwise polish across up to eight branches when a split pays more after gas.
               </p>
               <p>
                 Before an AchSwap quote is shown, the exact <code>execute()</code> call is simulated against the live contracts at the quote’s block. The number on screen is what that call paid. If the simulation pays slightly less, within 1 basis point, the lower amount is shown. If it pays less than that, the route is corrected or dropped. A quote that does not reproduce is not shown.
@@ -133,13 +147,13 @@ export default function AchSwapPage() {
             <h2>One transaction, a fee, a minimum on the balance received.</h2>
             <div className="prose">
               <p>
-                AchRouteExecutorV2 replaced the previous executor on 20 October 2026. It runs an exact-input plan through adapters and charges the protocol fee once, on the final output. The fee is 0.12%, paid to the treasury Safe in the same transaction. The contract caps the protocol fee at 1%. A fee increase waits two days, and a plan built under the old fee does not silently pay the new one. An optional partner fee, also capped at 1%, is for the integrating application.
+                AchRouteExecutorV2 replaced the previous executor on 20 October 2026. It runs an exact-input plan through adapters and reads the live protocol fee from <code>feeConfig()</code> (version 3 on chain). Since 3 December 2026, regular and Developer API swaps carry a 0% AchSwap protocol fee (<code>protocolFeeBps = 0</code>), while gasless swaps collect 0.12% via the sponsored path to cover relayer gas and LI.FI bridges carry 0.25%. The contract caps the protocol fee at 1%. A fee increase waits two days, and a plan built under an old fee version does not silently pay the new one. An optional partner fee, also capped at 1%, is paid directly in the output token for the integrating application.
               </p>
               <p>
                 The recipient’s balance has to rise by at least the signed minimum, measured after fees, or the call reverts. The executor holds nothing between transactions. It pulls only the caller’s input. The owner can pause, disable an adapter, and schedule a new adapter or a higher fee. The owner cannot move user funds, point an existing adapter id at different code, or renounce ownership. Ownership currently sits with the deployer address, not a multisig.
               </p>
               <p>
-                A route can carry 8 branches and 32 steps, with at most 8 steps on a branch. Adapters settle V2 pairs, V3 and Slipstream pools, Uniswap V4 including hooked pools, Lunya pools, and Virtuals launch curves. Adapter 7 covers Aero CL’s newer factory. The executor does not discover the route. Anyone can encode a plan.
+                A route can carry 8 branches and 32 steps, with at most 8 steps on a branch. Adapters settle V2 pairs, V3 and Slipstream pools, Uniswap V4 including hooked pools, Lunya pools, and Virtuals launch curves. Adapter 7 covers Aero CL’s newer factory, and Adapter 8 (<code>AchInfinityCLAdapterV2</code>, activated at block 30,517,688) settles hook-free PancakeSwap Infinity CL pools indexed natively by the router. The executor does not discover the route. Anyone can encode a plan.
               </p>
               <p>
                 AchSwap’s own V2 and V3 liquidity is live. V3 fee tiers are 0.01%, 0.05%, 0.30%, 1%, and 10%. AchSwap’s own V4 liquidity contracts are not deployed. Uniswap V4 is routed as an external protocol. USDC needs no approval on an AchSwap route: it can be paid from the native balance. Native USDC and the <code>0x3600</code> USDC contract are one balance.
@@ -242,6 +256,10 @@ export default function AchSwapPage() {
                 <time dateTime="2026-11">Nov 2026</time>
                 <span>The mainnet app, docs, gasless swaps, liquidity, bridge, and agent wallet are the system in production.</span>
               </li>
+              <li>
+                <time dateTime="2026-12">Dec 2026</time>
+                <span>Protocol fee lowered to 0% on regular and API swaps (feeConfig v3), self-service Developer Portal launched at developer.achswap.app, Pricing V2 KKT optimizer and PancakeSwap Infinity CL adapter 8 shipped, and protocol Analytics upgraded with per-routing-source volume.</span>
+              </li>
             </ol>
           </section>
 
@@ -253,14 +271,16 @@ export default function AchSwapPage() {
                 I am the founder and the principal engineer. The core is mine: the protocol architecture, the routing engine, the smart-contract systems, the APIs, the backend, the deployment, the security boundaries, and the agent integration. I still maintain them.
               </p>
               <p>
-                Sukanto (Sukanto01899) has done real implementation work inside the product. On the current monorepo, counted 29 November 2026, his account had 61 commits: the Explore page, liquidity and quests interface work, a gasless relay verification change, Circle wallet integration, and LI.FI bridge configuration. Asif2902 had 1,238 commits on that tree the same day. The count is a record of the history, not the definition of the role. The architecture and the core protocol are mine.
+                Sukanto (Sukanto01899) has done real implementation work inside the product. On the current monorepo, counted 29 November 2026, his account had 61 commits: the Explore page, liquidity and quests interface work, a gasless relay verification change, Circle wallet integration, and LI.FI bridge configuration. Asif2902 had 1,238 commits on that tree the same day. On the separate Developer Portal, Sukanto built the authentication setup and origin/account snapshot wiring while I built the Developer API backend and the full portal UI, playground, and telemetry. The count is a record of the history, not the definition of the role. The architecture and the core protocol are mine.
               </p>
               <p>
-                The application repository is private. This page links the public AchSwap organization. The behavior above is what the public docs describe and what the live app exposes.
+                The application and Developer Portal repositories are private. This page links the public AchSwap organization. The behavior above is what the public docs describe and what the live app exposes.
               </p>
               <ProjectLinks
                 live={[
                   { href: "https://trade.achswap.app/", label: "Open the app" },
+                  { href: "https://developer.achswap.app/", label: "Developer Portal" },
+                  { href: "/projects/developer-api", label: "Developer API details" },
                   { href: "https://docs.achswap.app/", label: "Documentation" },
                 ]}
                 github={{ href: "https://github.com/achswap", label: "GitHub organization" }}

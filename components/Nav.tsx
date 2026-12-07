@@ -1,5 +1,6 @@
 const links = [
   ["/#achswap", "AchSwap"],
+  ["/#api", "Developer API"],
   ["/#mcp", "Achswap MCP"],
   ["/#adev", "ADEV Studio"],
   ["/#wardgate", "WardGate"],
